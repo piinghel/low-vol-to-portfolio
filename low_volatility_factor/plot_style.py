@@ -24,7 +24,7 @@ def dark_plot_config(plot_config: PlotConfig) -> PlotConfig:
         high_volatility_color="#8B949E",
         naive_long_short_color="#5C646D",
         volatility_scaled_color="#C9D1D9",
-        hedged_equal_weight_color="#9085E9",
+        hedged_equal_weight_color="#FF9375",
         realized_beta_color="#B8C1C9",
         ex_ante_beta_color="#66717C",
         text_color="#C9D1D9",

@@ -159,7 +159,7 @@ class PlotConfig:
     high_volatility_color: str = "#6E7781"
     naive_long_short_color: str = "#9AA6AF"
     volatility_scaled_color: str = "#24292F"
-    hedged_equal_weight_color: str = "#7447C9"
+    hedged_equal_weight_color: str = "#B44123"
     realized_beta_color: str = "#3E4E5C"
     ex_ante_beta_color: str = "#B8C0C7"
     text_color: str = "#2E3A45"

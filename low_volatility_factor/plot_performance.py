@@ -80,9 +80,10 @@ def _label_line_ends(
     axis.get_ylim()  # settle autoscaled limits before converting to display units
     to_display = axis.transData
     points_per_pixel = 72 / axis.figure.dpi
+    label_position = float(mdates.date2num(label_x))
     placed = sorted(
         (
-            (label, to_display.transform((mdates.date2num(label_x), value))[1], color)
+            (label, to_display.transform((label_position, value))[1], color)
             for label, value, color in ends
         ),
         key=lambda item: -item[1],
@@ -91,12 +92,12 @@ def _label_line_ends(
     for _, y, _ in placed:
         limit = positions[-1] - min_gap_points / points_per_pixel if positions else y
         positions.append(min(y, limit))
-    x_display = to_display.transform((mdates.date2num(label_x), 1.0))[0]
+    x_display = to_display.transform((label_position, 1.0))[0]
     for (label, _, color), y in zip(placed, positions, strict=True):
         _, y_data = to_display.inverted().transform((x_display, y))
         axis.annotate(
             label,
-            xy=(label_x, y_data),
+            xy=(label_position, y_data),
             ha="left",
             va="center",
             color=color,
@@ -150,6 +151,8 @@ def plot_performance_and_drawdowns(
             scenarios[1]: "Inverse-volatility",
             hedge_scenario: "Equal-weight + beta hedge",
         }
+        colors[scenarios[0]] = plot_config.muted_text_color
+        colors[scenarios[1]] = plot_config.low_volatility_color
         colors[hedge_scenario] = plot_config.hedged_equal_weight_color
     filtered = daily.filter(pl.col("scenario").is_in(scenarios))
     performance = cumulative_returns(filtered, return_column="net_return")
@@ -226,7 +229,6 @@ def plot_performance_and_drawdowns(
         loc="left",
         pad=9,
         color=panel_title_color,
-        fontweight="bold",
     )
     last_date = max(date_value for date_value, _ in wealth_endpoints.values())
     first_date = min(wealth_starts.values())
@@ -257,7 +259,6 @@ def plot_performance_and_drawdowns(
         loc="left",
         pad=9,
         color=panel_title_color,
-        fontweight="bold",
     )
     for axis in axes:
         clean_axis(axis, plot_config)
