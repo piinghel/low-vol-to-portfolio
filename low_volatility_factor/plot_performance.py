@@ -491,7 +491,8 @@ def plot_regime_comparison(
         wealth_axis.plot(
             market_dates,
             market_wealth,
-            color=plot_config.naive_long_short_color,
+            color=plot_config.muted_text_color,
+            linestyle=":",
             linewidth=1.5,
         )
         wealth_axis.plot(
@@ -510,6 +511,7 @@ def plot_regime_comparison(
             short_dates,
             short_contribution,
             color=plot_config.high_volatility_color,
+            linestyle="--",
             linewidth=1.5,
         )
 
@@ -554,7 +556,6 @@ def plot_regime_comparison(
                 va="center",
                 color=color,
                 fontsize=label_size,
-                fontweight="bold",
             )
 
         wealth_axis.set_title(
@@ -563,7 +564,6 @@ def plot_regime_comparison(
             pad=10,
             color=panel_title_color,
             fontsize=13.0 if mobile else 16.0,
-            fontweight="bold",
         )
         for axis in (wealth_axis, legs_axis):
             tick_locator = mdates.MonthLocator(interval=tick_months)
@@ -615,7 +615,7 @@ def plot_regime_comparison(
                 fontsize=11.0 if mobile else 12.0,
             )
         legs_axis.set_title(
-            "Cumulative book contributions",
+            "Linked portfolio contributions (pp)",
             loc="left",
             pad=8,
             color=panel_title_color,
